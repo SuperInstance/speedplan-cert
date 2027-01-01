@@ -1,0 +1,16 @@
+{
+  "schema": "speedplan-cert/plan/v0",
+  "family": "constant-jerk-axes/v0",
+  "axes": [
+    {"name": "x", "v_max": "10/1", "a_max": "20/1", "j_max": "40/1"}
+  ],
+  "segments": [
+    {
+      "id": "seg-end",
+      "duration": "1/1",
+      "state": [
+        {"axis": "x", "s": "0/1", "v": "9/1", "a": "2/1", "j": "0/1"}
+      ]
+    }
+  ]
+}

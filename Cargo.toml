@@ -1,0 +1,27 @@
+[package]
+name = "speedplan-cert"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+publish = false
+description = "Independent re-deriver of S-curve speed-plan speed, acceleration, and jerk limits. House schema, exact rationals, stored verdict never trusted."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/SuperInstance/speedplan-cert"
+homepage = "https://github.com/SuperInstance/speedplan-cert"
+readme = "README.md"
+keywords = ["cam", "speed-plan", "certificate", "exact-arithmetic", "verification"]
+categories = ["mathematics", "algorithms"]
+
+[dependencies]
+camel-exact = "0.1.2"
+interval-core = "0.1.3"
+determinism-cert = "0.1.3"
+honest-core = "0.1.2"
+
+[lib]
+name = "speedplan_cert"
+path = "src/lib.rs"
+
+[[bin]]
+name = "speedplan-cert"
+path = "src/main.rs"
