@@ -17,11 +17,7 @@ cargo fmt --check
 cargo run --example summary
 ```
 
-`determinism-cert` 0.1.3 declares rustc 1.75. The crate was measured to compile on rustc 1.70.0. Cargo 1.70 refuses the dependency on the declared rust-version unless the test is run as:
-
-```text
-cargo +1.70.0 test --ignore-rust-version
-```
+The declared MSRV is 1.75, inherited from `determinism-cert` 0.1.3, so a plain `cargo test` works on every supported toolchain. A compile probe measured that the code also builds on rustc 1.70.0 with `--ignore-rust-version` (a Cargo metadata bypass); that probe is recorded in `RESULTS.md`, but the declaration stays 1.75 because a stranger on 1.70 without the flag is refused by Cargo.
 
 The frozen kills are in `PRE-REGISTRATION.md`.
 
@@ -32,7 +28,7 @@ The frozen kills are in `PRE-REGISTRATION.md`.
 - `determinism-cert` 0.1.3 for JSON, SHA-256, and a re-derived agreement verdict
 - `honest-core` 0.1.2 for the verdict vocabulary and the receipt chain
 
-No other dependencies. `unsafe` is forbidden. The declared MSRV is 1.70. The crate is unpublished (`publish = false`).
+No other dependencies. `unsafe` is forbidden. The declared MSRV is 1.75. This crate ships with `publish = true`.
 
 ## Example
 

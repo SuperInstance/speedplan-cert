@@ -13,6 +13,7 @@ This run re-derives house-schema speed-plan limits. It is not a physical milling
 | `cargo test` on rustc 1.99.1 | 12/12: 5 corpus, 6 kills, 1 doctest |
 | `cargo +1.70.0 test --ignore-rust-version` | 12/12: 5 corpus, 6 kills, 1 doctest |
 | `cargo +1.70.0 test` without the flag | refused before compile: `determinism-cert` 0.1.3 declares rustc 1.75 |
+| `cargo +1.75.0 test --locked` (shipped MSRV gate) | 12/12: 5 corpus, 6 kills, 1 doctest |
 | `cargo +1.101.0 clippy --all-targets -- -D warnings` | clean |
 | `cargo fmt --check` | clean |
 
@@ -54,4 +55,8 @@ The 1.70 flag bypasses Cargo's rust-version metadata check. The same 12 tests co
 - No slicerin plan was parsed. 0/0 slicerin certificates re-derived.
 - No G-code was checked.
 - No machine moved. Physical milling remains unmeasured here, and the vendor page says none has been cut or milled yet.
-- The crate is unpublished.
+- This crate ships with `publish = true`.
+
+## MSRV correction (post-measurement metadata fix, not a kill retune)
+
+The pre-registration declared MSRV 1.70 on the strength of a compile probe using `--ignore-rust-version`. That flag bypasses Cargo's rust-version metadata check; it does not make 1.70 a supported toolchain for a stranger, because Cargo refuses `determinism-cert` 0.1.3 (declared rustc 1.75) on rustc 1.70 without the flag. House law inherits the MSRV from the composed organs, so the shipped declaration is corrected to `rust-version = "1.75"` and the shipped MSRV gate is `cargo +1.75.0 test --locked`. The frozen `PRE-REGISTRATION.md` text is unchanged (its sha256 still verifies); the 1.70 bypass probe above remains a measured curiosity, not a support claim. No kill, fixture, or threshold was moved.

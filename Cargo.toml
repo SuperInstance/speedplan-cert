@@ -2,7 +2,7 @@
 name = "speedplan-cert"
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.70"
+rust-version = "1.75"
 publish = true
 description = "Independent re-deriver of S-curve speed-plan speed, acceleration, and jerk limits. House schema, exact rationals, stored verdict never trusted."
 license = "MIT OR Apache-2.0"
