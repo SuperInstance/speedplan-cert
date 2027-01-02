@@ -61,3 +61,7 @@ assert!(verdict.accepted());
 The declared family is constant jerk on each axis of each segment. A plan outside that family is outside this schema. Interval endpoints are scaled integers, which is the documented interval-core quantization. When the enclosure straddles a limit, the exact rational comparison decides. Overflow is `CouldNotLook`, not a pass.
 
 `docs/source/` holds the dated slicerin fetches. Vendor sentences in those files are vendor claims.
+
+## License
+
+MIT OR Apache-2.0 — see [`LICENSE-MIT`](LICENSE-MIT) and [`LICENSE-APACHE`](LICENSE-APACHE).
